@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contoh Peta Leaflet</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Sertakan file CSS Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Sertakan file JavaScript Leaflet -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <style>
+        #map { height: 600px; }
+    </style>
+</head>
+<body>
+
+    <div id="map"></div>
+
+    <script>
+        // Inisialisasi peta dan atur tampilan
+        var map = L.map('map').setView([-6.902023682642973, 107.61975386155041],13);//[-6.9175, 107.6191],13); // Koordinat Kota Bandung
+
+        // Tambahkan layer peta dasar dari OpenStreetMap
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
+
+        // Tambahkan marker ke peta
+        var marker = L.marker([-6.902023682642973, 107.61975386155041]).addTo(map);
+        var circle = L.circle([-6.895, 107.620], {
+            color: 'red',
+            fillColor: '#f03',
+            fillOpacity: 0.5,
+            radius: 200
+        }).addTo(map);
+        var polygon = L.polygon([
+            [-6.910, 107.615],
+            [-6.905, 107.625],
+            [-6.900, 107.620]
+        ]).addTo(map);
+
+
+        // Tambahkan popup ke marker
+        marker.bindPopup("Kantor Pusat PT Pos Indonesia (Persero), Jl Cilaki Bandung.").openPopup();
+            circle.bindPopup("I am a circle.");
+            polygon.bindPopup("I am a polygon.");
+
+    </script>
+</body>
+</html>
